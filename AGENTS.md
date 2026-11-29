@@ -4,6 +4,12 @@
 
 Chris instructed on 8 September 2026: stop running UI tests and always confirm with him before running them in future. Obtain fresh explicit confirmation before starting UI tests, including FocusUI snapshots, native FocusHost UI tests, live UI test drives, full gates containing them, or CI triggers/retries that run them. General authorisation to complete work does not waive this requirement. Non-UI work may continue.
 
+## Batched Alphas
+
+Several reviewed PRs may share one Alpha. Start a batch branch at current main, merge the selected member heads and list each PR and full SHA in the batch PR. Run the required checks on the combined revision. Refresh or exclude a member if its head changes before landing. Carry forward issue-closing references and reconcile each included PR after the combined merge lands.
+
+Apply the UI-test confirmation rule to the batch. Use its merged main SHA for the Alpha dispatch and verify that SHA in the release receipt.
+
 ## Ship straight to production (owner instruction, 15 October 2026)
 
 Chris: "just ship direct to prod for now, we're still in early development so need to iterate fast without going through multiple stages." Until he says otherwise, finished work goes all the way out in one pass, with no pause for review between stages:
