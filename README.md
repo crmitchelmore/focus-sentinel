@@ -5,7 +5,9 @@ switching on the remote judge trades that for more power (see **Privacy posture*
 here is built, tested and verified from the command line: **no step in this repository requires
 Xcode.app to be opened.**
 
-Requirements: macOS 26+, Xcode 26.2 with the Swift 6.2 toolchain. Nothing else is installed
+For installation, first-session help, updates and recovery, see the [customer guide](https://focus-sentinel.win/#install).
+
+Build requirements: macOS 26+, Xcode 26.2 with the Swift 6.2 toolchain. Nothing else is installed
 and nothing else may be introduced — in particular `xcodegen` is neither installed nor invoked,
 and `tuist` is not used.
 
