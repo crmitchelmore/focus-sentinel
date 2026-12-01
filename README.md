@@ -1573,8 +1573,9 @@ repository.
 **The flow**, in `scripts/release-train.py` and four workflows on the self-hosted runner:
 
 1. **Alpha.** `alpha-release.yml` allocates an immutable `alpha-build-N` tag with a manifest from
-   a `main` commit (on dispatch while `Config/ReleasePipeline.json` says `"enabled": false`;
-   on every green push to `main` once the owner flips it), then `release-mac.yml` builds the
+   a `main` commit. While `Config/ReleasePipeline.json` says `"enabled": false`, the repository
+   owner and the designated Alpha operator (`bravostation`) can dispatch it from `main`. Once
+   enabled, a push to `main` also allocates. Then `release-mac.yml` builds the
    `Alpha` configuration, signs it with the Developer ID identity on the runner, notarises it,
    packages the DMG with `scripts/package-release.sh`, signs the appcast with `sign_update`, and
    uploads everything to a GitHub **prerelease**. Only then does the `alpha-latest` pointer

@@ -15,7 +15,7 @@ Apply the UI-test confirmation rule to the batch. Use its merged main SHA for th
 Chris: "just ship direct to prod for now, we're still in early development so need to iterate fast without going through multiple stages." Until he says otherwise, finished work goes all the way out in one pass, with no pause for review between stages:
 
 1. Merge to `main` (a direct push or a self-merged squash PR; do not wait on review).
-2. Dispatch **Alpha release** for that `main` SHA (`gh workflow run alpha-release.yml -f source=<sha>`). `Config/ReleasePipeline.json` stays `enabled: false`, so this is the owner-dispatch path.
+2. Dispatch **Alpha release** for that `main` SHA (`gh workflow run alpha-release.yml -f source=<sha>`). `Config/ReleasePipeline.json` stays `enabled: false`, so dispatch from `main` as the repository owner or the designated Alpha operator (`bravostation`).
 3. Dispatch **Prepare Stable** with the resulting `alpha-build-N` and the next version: the next patch above the latest `v*` tag, or `version` from `ReleasePipeline.json` if there is none.
 4. Dispatch **Publish Stable** with that `stable-candidate-N` and the manifest SHA-256 that Prepare Stable prints.
 

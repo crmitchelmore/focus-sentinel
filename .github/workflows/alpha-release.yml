@@ -4,8 +4,8 @@ run-name: Alpha ${{ inputs.source || github.sha }}
 # Cuts an immutable `alpha-build-N` from a `main` commit and hands it to the train worker
 # (focus-h8jf). Allocation is idempotent — a commit that already has a build reuses it unless
 # `rebuild` is set — and it is gated: while Config/ReleasePipeline.json says `"enabled": false`
-# only the repository owner may dispatch it, by naming a commit. Once the owner flips the flag,
-# every push to `main` allocates.
+# the repository owner or the designated Alpha operator may dispatch it from main.
+# When enabled, every push to `main` allocates.
 #
 # Nothing here runs UI tests: the worker builds, lints the product and signs. The gate that runs
 # tests is build.yml, and it still requires the owner's approval to start.
@@ -52,10 +52,11 @@ jobs:
         env:
           SOURCE: ${{ inputs.source || github.sha }}
           REBUILD: ${{ inputs.rebuild || false }}
-          OWNER_DISPATCH: ${{ github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner }}
+          # GitHub user ID 257991910 is the existing bravostation Alpha operator.
+          ALPHA_DISPATCH: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == github.triggering_actor && (github.actor == github.repository_owner || github.actor_id == '257991910') }}
         run: |
-          if ! python3 -c 'import json,os,sys; sys.exit(0 if json.load(open("Config/ReleasePipeline.json"))["enabled"] or os.environ["OWNER_DISPATCH"] == "true" else 1)'; then
-            echo "Alpha allocation is off (Config/ReleasePipeline.json enabled=false) and this was not the owner's dispatch."
+          if ! python3 -c 'import json,os,sys; sys.exit(0 if json.load(open("Config/ReleasePipeline.json"))["enabled"] or os.environ["ALPHA_DISPATCH"] == "true" else 1)'; then
+            echo "Alpha allocation is off (Config/ReleasePipeline.json enabled=false) and this was not an authorized manual dispatch from main."
             exit 0
           fi
           ARGS=(--source "$SOURCE")
