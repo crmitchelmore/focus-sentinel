@@ -114,6 +114,33 @@ class ReleaseConfigurationTests(unittest.TestCase):
                         release_train.cmd_receipt(args)
                         upload.assert_called_once()
 
+    def test_notary_acceptance_is_required_before_stapling(self):
+        helper = pathlib.Path(__file__).with_name("notarise-artifact.sh").resolve()
+        for status in ("Accepted", "Invalid"):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
+                root = pathlib.Path(directory)
+                tool = root / "xcrun"
+                tool.write_text(
+                    '#!/bin/sh\n'
+                    'echo "$1 $2" >> "$CALL_LOG"\n'
+                    'if [ "$1" = notarytool ]; then\n'
+                    '  printf \'{"id":"fixture","status":"%s"}\\n\' "$NOTARY_RESULT"\n'
+                    'fi\n'
+                )
+                tool.chmod(0o755)
+                log = root / "calls"
+                result = subprocess.run(
+                    ["zsh", str(helper), "test.dmg", "test.dmg", "test-profile"],
+                    cwd=root, capture_output=True, text=True,
+                    env={**os.environ, "PATH": f"{root}:{os.environ['PATH']}",
+                         "CALL_LOG": str(log), "NOTARY_RESULT": status},
+                )
+                expected = ["notarytool submit"]
+                if status == "Accepted":
+                    expected.extend(["stapler staple", "stapler validate"])
+                self.assertEqual(result.returncode == 0, status == "Accepted", result.stderr)
+                self.assertEqual(log.read_text().splitlines(), expected)
+
     def test_codesigning_helper_preserves_executable_search_path(self):
         script = pathlib.Path(__file__).with_name("sign-and-notarise.sh").read_text()
         body = script.split("sign() {\n", 1)[1].split("\n}\n", 1)[0]
