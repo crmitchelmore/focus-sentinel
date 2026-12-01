@@ -298,15 +298,18 @@ public struct QueryPanelView: DecisionSurfaceContent {
             if presentation.answerScopes.count > 1, let first = presentation.answerScopes.first {
                 Menu {
                     ForEach(presentation.answerScopes, id: \.self) { scope in
+                        let isSelected = scope == currentScope(defaultingTo: first)
                         Button {
                             selection = (presentation.subject, presentation.task, scope)
                             onSelectScope(scope)
                         } label: {
                             scopeLabel(scope)
-                            if scope == currentScope(defaultingTo: first) {
+                            if isSelected {
                                 Image(systemName: "checkmark")
+                                    .accessibilityHidden(true)
                             }
                         }
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
                 } label: {
                     scopeLabel(currentScope(defaultingTo: first))
