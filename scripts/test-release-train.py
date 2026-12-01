@@ -114,6 +114,19 @@ class ReleaseConfigurationTests(unittest.TestCase):
                         release_train.cmd_receipt(args)
                         upload.assert_called_once()
 
+    def test_worker_extracts_the_notary_script_as_a_blob_in_zsh(self):
+        root = pathlib.Path(__file__).resolve().parent.parent
+        workflow = (root / ".github/workflows/release-mac.yml").read_text()
+        command, = (line.strip() for line in workflow.splitlines()
+                    if '> "$RUNNER_TEMP/focus-notarise.zsh"' in line)
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(["/bin/zsh", "-fc", command], cwd=root, check=True,
+                           env={**os.environ, "GITHUB_SHA": sha, "RUNNER_TEMP": directory})
+            actual = pathlib.Path(directory, "focus-notarise.zsh").read_bytes()
+            expected = (root / "scripts/notarise-artifact.sh").read_bytes()
+            self.assertEqual(actual, expected)
+
     def test_notary_acceptance_is_required_before_stapling(self):
         helper = pathlib.Path(__file__).with_name("notarise-artifact.sh").resolve()
         for status in ("Accepted", "Invalid"):
