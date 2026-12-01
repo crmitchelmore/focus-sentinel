@@ -183,7 +183,7 @@ jobs:
           codesign --force --timestamp --sign "$identity" "$DMG"
           codesign --verify --strict "$DMG"
           # An older frozen source may predate this release-worker helper.
-          git show "$GITHUB_SHA:scripts/notarise-artifact.sh" > "$RUNNER_TEMP/focus-notarise.zsh"
+          git cat-file blob "${GITHUB_SHA}:scripts/notarise-artifact.sh" > "$RUNNER_TEMP/focus-notarise.zsh"
           zsh "$RUNNER_TEMP/focus-notarise.zsh" "$DMG" "$DMG"
           spctl --assess --type open --context context:primary-signature "$DMG"
 
