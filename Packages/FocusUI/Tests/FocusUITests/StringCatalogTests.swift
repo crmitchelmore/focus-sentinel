@@ -95,11 +95,14 @@ struct StringCatalogTests {
         // nudge title, login action and deletion action recur on different surfaces, and the
         // cockpit's History destination shares its name with the History window it opens, and the Tasks destination shares its name with the Settings pane
         // that configures it.
+        // Keyword entry and handoff confirmation both use "Add" in English. Separate keys
+        // let translators choose wording for each action.
         // Keep the full list pinned so an unrelated copy-paste still fails.
         #expect(
             duplicated == [
                 ["capability.consumer.nudgeLadder", "settings.intervention.title"],
                 ["capture.field.prompt", "priority.hero.empty"],
+                ["context.action.addKeyword", "handoff.context.action.add"],
                 ["context.action.remove", "settings.intervention.exclusion.remove"],
                 ["context.kind.app", "priority.rules.scope.app"],
                 ["context.kind.domain", "priority.rules.scope.domain"],
