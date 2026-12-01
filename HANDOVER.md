@@ -1,5 +1,7 @@
 # Focus Sentinel — Handover, 8 September 2026
 
+For the current customer build, see the [stable release](https://github.com/crmitchelmore/focus-sentinel/releases/latest) and [installation guide](https://focus-sentinel.win/#install).
+
 This is a dated snapshot. Since it was written, PR #1 has merged and Developer ID signing and
 notarisation run in `release-mac.yml` through `scripts/sign-and-notarise.sh`. For current
 status use `bd` and `AGENTS.md` ▸ Learnings.

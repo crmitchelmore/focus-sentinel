@@ -360,10 +360,10 @@
       <h1>One priority, kept in view.</h1>
       <p class="lede">Write down the one thing that matters today. Focus Sentinel watches which app is in front, notices when you drift from it, and asks before it assumes. It keeps no score, and nothing it learns leaves your Mac unless you switch that on.</p>
       <div class="ctas">
-        <a class="btn primary" href="https://github.com/crmitchelmore/focus-sentinel/releases"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.6L2.2 11a.6.6 0 0 0 .5.9h10.6a.6.6 0 0 0 .5-.9l-1.3-2.4V6A4.5 4.5 0 0 0 8 1.5zM6.2 13a1.9 1.9 0 0 0 3.6 0z"/></svg>Watch releases on GitHub</a>
-        <a class="btn quiet" href="https://github.com/crmitchelmore/focus-sentinel/issues/12">See what is left to ship</a>
+        <a class="btn primary" href="https://github.com/crmitchelmore/focus-sentinel/releases/latest"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.6L2.2 11a.6.6 0 0 0 .5.9h10.6a.6.6 0 0 0 .5-.9l-1.3-2.4V6A4.5 4.5 0 0 0 8 1.5zM6.2 13a1.9 1.9 0 0 0 3.6 0z"/></svg>Get the stable release</a>
+        <a class="btn quiet" href="#install">Installation and help</a>
       </div>
-      <p class="req"><b>Not released yet.</b> On GitHub, choose Watch, then Custom, then Releases, and GitHub tells you when the first signed build is out. Needs macOS 26 or later; built and tested on Apple silicon.</p>
+      <p class="req">Needs macOS 26 or later; built and tested on Apple silicon.</p>
     </div>
 
     <div class="cockpit" role="img" aria-label="Illustration of the Focus Sentinel window. Priority: Resolve unfinished LLM threads. Done when: each thread has a clear next step. A focus session with 24 minutes left, and controls to pause, take a break or finish. The timebox shows time left, then time over; it never stops you working.">
@@ -604,7 +604,7 @@
           </li>
           <li class="reveal" style="--i:4">
             <h3>You can check</h3>
-            <p>The source will be published under the MIT licence with the first release. The data file is one folder in Application Support; Privacy settings show it in the Finder.</p>
+            <p>The source is available under the MIT licence. The data file is one folder in Application Support; Privacy settings show it in the Finder.</p>
           </li>
         </ul>
         <div class="companion reveal" style="--i:2">
@@ -660,13 +660,26 @@
             <summary>Where is my data, and can I take it with me?<span class="plus" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></span></summary>
             <p>One folder under Application Support on your Mac; Privacy settings show it in the Finder. Export your activity and your settings as separate files from the File menu. Delete everything from Privacy settings; that cannot be undone.</p>
           </details>
-          <details>
-            <summary>When can I download it?<span class="plus" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></span></summary>
-            <p>There is no public build yet. The release tracker lists what remains before the first signed, notarised build: <a href="https://github.com/crmitchelmore/focus-sentinel/issues/12">crmitchelmore/focus-sentinel, issue 12</a>. To hear when it is out, <a href="https://github.com/crmitchelmore/focus-sentinel/releases">watch the repository's releases on GitHub</a>.</p>
+          <details id="install" open>
+            <summary>How do I install Focus?<span class="plus" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></span></summary>
+            <p>Open the <a href="https://github.com/crmitchelmore/focus-sentinel/releases/latest">stable release</a> and download the file ending in .dmg under Assets. On macOS 26 or later, open the disk image, drag Focus Sentinel to Applications, eject the image and launch the app from Applications. If macOS cannot verify the app, stop and report the version and the message through <a href="https://github.com/crmitchelmore/focus-sentinel/issues">support</a>.</p>
           </details>
           <details>
-            <summary>What will it cost?<span class="plus" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></span></summary>
-            <p>Not announced yet. The source will be published under the MIT licence with the first release, so you will be able to build it yourself. How the signed build is offered will appear on the release tracker.</p>
+            <summary>How do I start my first session?</summary>
+            <p>Write one priority and what will count as done. Add the apps and files you need in Details under Context, then start a session. Pick a timebox. Pause when you step away, take a break to return later, and finish to close the session. To quiet a nudge for a specific time, choose Custom and enter the number of minutes. Set regular quiet hours in intervention settings. Help → Show walkthrough takes you through the controls again.</p>
+          </details>
+          <details>
+            <summary>How long is activity kept? Can I back it up?</summary>
+            <p>Open Settings → Privacy to choose 7, 30 or 90 days, or forever. The default is 90 days. File → Export My Data saves a readable activity record. Export Settings saves preferences you can import again. For a recoverable backup, reveal the data folder from Privacy settings, quit Focus and back up the whole folder.</p>
+          </details>
+          <details>
+            <summary>How do I update, recover my data or uninstall?</summary>
+            <p>Back up the data folder before updating. Quit Focus, download the new stable DMG and replace the app in Applications. Keep your previous DMG with its matching backup. An older app may be unable to open a newer database. If Focus reports a storage problem, it can run temporarily in memory. Export any new work before quitting and keep the original folder for recovery.</p>
+            <p>To uninstall, quit Focus and move the app to the Trash. If you also want to erase your records, use the deletion control in Settings → Privacy before removing the app. Keep any exports you want to retain.</p>
+          </details>
+          <details>
+            <summary>Where can I get help?</summary>
+            <p>Search <a href="https://github.com/crmitchelmore/focus-sentinel/issues">Focus Sentinel issues</a> or sign in to GitHub to ask a question. Include your app and macOS versions. Issues are public, so leave out activity exports, access tokens and personal window titles. For a security concern, use the <a href="https://github.com/crmitchelmore/focus-sentinel/security/advisories/new">private reporting form</a>.</p>
           </details>
         </div>
       </div>
@@ -678,13 +691,13 @@
       <div class="card reveal">
         <img src="companion.png" alt="" width="96" height="96">
         <div>
-          <h2 id="get-heading">Hear when the first build is out.</h2>
-          <p class="intro measure">Focus Sentinel is not released yet. Watch the repository's releases on GitHub and you will be told when a signed, notarised build is published. There is no mailing list and nothing to sign up for here.</p>
+          <h2 id="get-heading">Install Focus Sentinel.</h2>
+          <p class="intro measure">Choose the DMG under Assets on the latest stable release page.</p>
           <div class="ctas">
-            <a class="btn primary" href="https://github.com/crmitchelmore/focus-sentinel/releases"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.6L2.2 11a.6.6 0 0 0 .5.9h10.6a.6.6 0 0 0 .5-.9l-1.3-2.4V6A4.5 4.5 0 0 0 8 1.5zM6.2 13a1.9 1.9 0 0 0 3.6 0z"/></svg>Watch releases on GitHub</a>
+            <a class="btn primary" href="https://github.com/crmitchelmore/focus-sentinel/releases/latest"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.6L2.2 11a.6.6 0 0 0 .5.9h10.6a.6.6 0 0 0 .5-.9l-1.3-2.4V6A4.5 4.5 0 0 0 8 1.5zM6.2 13a1.9 1.9 0 0 0 3.6 0z"/></svg>Get the stable release</a>
             <a class="btn quiet" href="https://github.com/crmitchelmore/focus-sentinel">Read the source</a>
           </div>
-          <p class="req">On the repository page, choose Watch, then Custom, then Releases. Needs macOS 26 or later; built and tested on Apple silicon.</p>
+          <p class="req">Needs macOS 26 or later; built and tested on Apple silicon.</p>
         </div>
       </div>
     </div>
