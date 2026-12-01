@@ -130,9 +130,10 @@ class ReleaseConfigurationTests(unittest.TestCase):
                 tool.chmod(0o755)
                 log = root / "calls"
                 result = subprocess.run(
-                    ["zsh", str(helper), "test.dmg", "test.dmg", "test-profile"],
+                    ["/bin/zsh", "-fc", 'PATH="$FIXTURE_BIN:/usr/bin:/bin"; source "$0"',
+                     str(helper), "test.dmg", "test.dmg", "test-profile"],
                     cwd=root, capture_output=True, text=True,
-                    env={**os.environ, "PATH": f"{root}:{os.environ['PATH']}",
+                    env={"FIXTURE_BIN": str(root),
                          "CALL_LOG": str(log), "NOTARY_RESULT": status},
                 )
                 expected = ["notarytool submit"]
