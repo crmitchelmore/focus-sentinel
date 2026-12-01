@@ -174,6 +174,19 @@ jobs:
           test -f "$DMG"
           echo "DMG=$DMG" >> "$GITHUB_ENV"
 
+      - name: Sign and notarise the disk image
+        if: steps.receipt.outputs.status != 'verified'
+        shell: zsh {0}
+        run: |
+          set -euo pipefail
+          identity=$(python3 -c 'import json; print(json.load(open("Config/ReleasePipeline.json"))["signing"]["identity"])')
+          codesign --force --timestamp --sign "$identity" "$DMG"
+          codesign --verify --strict "$DMG"
+          # An older frozen source may predate this release-worker helper.
+          git show "$GITHUB_SHA:scripts/notarise-artifact.sh" > "$RUNNER_TEMP/focus-notarise.zsh"
+          zsh "$RUNNER_TEMP/focus-notarise.zsh" "$DMG" "$DMG"
+          spctl --assess --type open --context context:primary-signature "$DMG"
+
       - name: Sign the appcast
         if: steps.receipt.outputs.status != 'verified'
         timeout-minutes: 2

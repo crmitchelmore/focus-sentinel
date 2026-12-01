@@ -77,25 +77,9 @@ print "== notarytool submit --wait"
 ZIP="${APP%.app}.zip"
 rm -f -- "$ZIP"
 ditto -c -k --keepParent -- "$APP" "$ZIP" || exit 1
-typeset -a NOTARY_AUTH
-if [[ -n "${FOCUS_NOTARY_KEY_PATH:-}" && -n "${FOCUS_NOTARY_KEY_ID:-}" && -n "${FOCUS_NOTARY_ISSUER_ID:-}" ]]; then
-    NOTARY_AUTH=(--key "$FOCUS_NOTARY_KEY_PATH" --key-id "$FOCUS_NOTARY_KEY_ID" --issuer "$FOCUS_NOTARY_ISSUER_ID")
-    print "notarising with the App Store Connect API key $FOCUS_NOTARY_KEY_ID"
-else
-    NOTARY_AUTH=(--keychain-profile "$PROFILE")
-    print "notarising with the keychain profile $PROFILE"
-fi
-xcrun notarytool submit "$ZIP" "${NOTARY_AUTH[@]}" --wait || {
-    print -u2 "FAIL notarisation was not accepted; read the log with: xcrun notarytool log <id> <the same credentials>"
-    exit 1
-}
+scripts/notarise-artifact.sh "$ZIP" "$APP" "$PROFILE" || exit 1
 rm -f -- "$ZIP"
 
-print
-print "== stapler"
-xcrun stapler staple -- "$APP" || exit 1
-
-print
 print "== spctl --assess --type execute"
 spctl --assess --type execute --verbose=2 -- "$APP" || {
     print -u2 "FAIL Gatekeeper does not accept the stapled product"
