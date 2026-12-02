@@ -33,6 +33,7 @@ jobs:
     runs-on: [bravo-mini-local, macOS, ARM64]
     timeout-minutes: 30
     env:
+      CANDIDATE_TAG: ${{ inputs.candidate }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,9 +41,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
       - name: Publish the approved candidate
+        env:
+          APPROVED_HASH: ${{ inputs.approved_manifest_sha256 }}
         shell: zsh {0}
-        run: python3 scripts/release-train.py publish --tag "${{ inputs.candidate }}" --approved-hash "${{ inputs.approved_manifest_sha256 }}"
+        run: python3 scripts/release-train.py publish --tag "$CANDIDATE_TAG" --approved-hash "$APPROVED_HASH"
       - name: Record a withdrawal on failure
         if: failure() || cancelled()
         shell: zsh {0}
-        run: python3 scripts/release-train.py withdraw --tag "${{ inputs.candidate }}" --reason "publish workflow ${{ github.run_id }} did not complete"
+        run: python3 scripts/release-train.py withdraw --tag "$CANDIDATE_TAG" --reason "publish workflow ${GITHUB_RUN_ID} did not complete"

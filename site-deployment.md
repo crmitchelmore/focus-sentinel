@@ -21,7 +21,8 @@ builds or UI tests run. GitHub-hosted runners were blocked by account billing li
 To deploy from this Mac without waiting for CI, from the repository root:
 
 ```sh
-npx --yes wrangler@4.129.1 pages deploy site --project-name=focus-sentinel --branch=main --env-file .env.cloudflare
+npm ci --prefix Tools/pages-deploy --ignore-scripts
+Tools/pages-deploy/node_modules/.bin/wrangler pages deploy site --project-name=focus-sentinel --branch=main --env-file .env.cloudflare
 ```
 
 ## Credential locations for agents

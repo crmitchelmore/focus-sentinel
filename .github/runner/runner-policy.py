@@ -25,6 +25,8 @@ def trusted(env, event):
         expected = approved.get(repo, {}).get(str(event.get('number')), '')
         if expected and pr.get('head', {}).get('repo', {}).get('full_name') == repo and pr.get('head', {}).get('sha') == expected:
             return True
+        if repo == 'crmitchelmore/focus-sentinel':
+            return False
     if repo not in {'crmitchelmore/focus-sentinel', 'crmitchelmore/family-watch-activity-tracker'}:
         return False
     if kind == 'push':

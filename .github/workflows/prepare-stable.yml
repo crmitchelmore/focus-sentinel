@@ -41,8 +41,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: true
       - id: prepare
+        env:
+          ALPHA_TAG: ${{ inputs.alpha }}
+          STABLE_VERSION: ${{ inputs.version }}
         shell: zsh {0}
-        run: python3 scripts/release-train.py prepare --alpha "${{ inputs.alpha }}" --version "${{ inputs.version }}"
+        run: python3 scripts/release-train.py prepare --alpha "$ALPHA_TAG" --version "$STABLE_VERSION"
 
   mac-direct:
     needs: prepare

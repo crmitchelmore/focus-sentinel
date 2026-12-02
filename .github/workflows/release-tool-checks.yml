@@ -1,0 +1,45 @@
+name: Release tooling checks
+
+on:
+  pull_request:
+    paths:
+      - '.github/runner/**'
+      - '.github/workflows/deploy-site.yml'
+      - '.github/workflows/*stable.yml'
+      - '.github/workflows/release-*.yml'
+      - 'Tools/pages-deploy/**'
+      - 'scripts/*release*'
+      - 'scripts/generate-appcast.sh'
+      - 'scripts/notarise-artifact.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify Pages deployment tools
+        working-directory: Tools/pages-deploy
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit
+          node_modules/.bin/wrangler pages deploy --help
+      - name: Install the shell used by the release scripts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y zsh
+      - name: Test release configuration and runner admission
+        run: |
+          python3 scripts/test-release-train.py
+          python3 .github/runner/test_runner_policy.py

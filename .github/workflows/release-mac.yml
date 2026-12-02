@@ -34,6 +34,7 @@ jobs:
     timeout-minutes: 120
     env:
       DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+      MANIFEST_TAG: ${{ inputs.manifest }}
       GH_TOKEN: ${{ github.token }}
       # Step conditions are evaluated before that step's own environment is available.
       HAS_P12: ${{ secrets.APPLE_DEVELOPER_ID_APPLICATION != '' }}
@@ -41,7 +42,7 @@ jobs:
       # Bulk build output lives on the external SSD on this Mac (see the machine notes); the
       # package cache is private to this repository so another process's SwiftPM lock cannot
       # stall a release.
-      FOCUS_DERIVED_DATA: /Volumes/Memory/cache/xcode-derived/focus-release-${{ inputs.manifest }}
+      FOCUS_DERIVED_DATA: /Volumes/Memory/cache/xcode-derived/focus-release-${{ github.run_id }}-${{ github.run_attempt }}
       FOCUS_PACKAGE_CACHE: /Volumes/Memory/cache/swiftpm-cache-focus
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,12 +53,12 @@ jobs:
 
       - name: Read the frozen manifest
         shell: zsh {0}
-        run: python3 scripts/release-train.py configure --tag "${{ inputs.manifest }}"
+        run: python3 scripts/release-train.py configure --tag "$MANIFEST_TAG"
 
       - name: Is this tag already delivered?
         id: receipt
         shell: zsh {0}
-        run: python3 scripts/release-train.py status --tag "${{ inputs.manifest }}"
+        run: python3 scripts/release-train.py status --tag "$MANIFEST_TAG"
 
       - name: The source is the manifest's
         if: steps.receipt.outputs.status != 'verified'
@@ -195,7 +196,7 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
           set -e -o pipefail
-          DOWNLOAD_URL="https://github.com/${{ github.repository }}/releases/download/${DOWNLOAD_TAG}/$(basename "$DMG")"
+          DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${DOWNLOAD_TAG}/$(basename "$DMG")"
           scripts/generate-appcast.sh "$RELEASE_VERSION" "$BUILD_NUMBER" "$DMG" "$FEED_URL" "$DOWNLOAD_URL" \
             > "$RUNNER_TEMP/out/appcast.xml"
           grep -q "$(basename "$DMG")" "$RUNNER_TEMP/out/appcast.xml"
@@ -207,14 +208,14 @@ jobs:
         shell: zsh {0}
         run: |
           set -e -o pipefail
-          gh release upload "${{ inputs.manifest }}" "$DMG" "$RUNNER_TEMP/out/appcast.xml" --clobber -R "${{ github.repository }}"
-          python3 scripts/release-train.py receipt --tag "${{ inputs.manifest }}" --status verified \
+          gh release upload "$MANIFEST_TAG" "$DMG" "$RUNNER_TEMP/out/appcast.xml" --clobber -R "${GITHUB_REPOSITORY}"
+          python3 scripts/release-train.py receipt --tag "$MANIFEST_TAG" --status verified \
             --asset "$DMG" --asset "$RUNNER_TEMP/out/appcast.xml"
 
       - name: Advance the Alpha pointer
         if: env.RELEASE_TRAIN == 'alpha'
         shell: zsh {0}
-        run: python3 scripts/release-train.py publish-alpha --tag "${{ inputs.manifest }}"
+        run: python3 scripts/release-train.py publish-alpha --tag "$MANIFEST_TAG"
 
       - name: Remove the temporary keychain and key
         if: always()

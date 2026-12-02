@@ -43,3 +43,5 @@ Tools/*/.swiftpm/
 # Local Cloudflare deployment credentials
 /.env.cloudflare
 /.wrangler/
+
+/Tools/pages-deploy/node_modules/
