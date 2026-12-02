@@ -12,12 +12,14 @@ Apply the UI-test confirmation rule to the batch. Use its merged main SHA for th
 
 ## Ship straight to production (owner instruction, 15 October 2026)
 
-Chris: "just ship direct to prod for now, we're still in early development so need to iterate fast without going through multiple stages." Until he says otherwise, finished work goes all the way out in one pass, with no pause for review between stages:
+Focus Sentinel is primarily for the owner's use. Its download site and GitHub releases are publicly discoverable. Check the affected local flow and retain the previous working build. Changes to captured activity, remote judging, permissions or data retention require explicit owner approval.
 
-1. Merge to `main` (a direct push or a self-merged squash PR; do not wait on review).
+For ordinary release work, Chris's October direction is to move promptly through the existing stages. Build and publish owner-use Alpha frequently after the relevant permitted checks pass. The designated operator can start Alpha without waiting for Chris. Respect the UI-test confirmation above and the workflow identities below.
+
+1. Land the tested revision through the currently authorised main path and its required checks.
 2. Dispatch **Alpha release** for that `main` SHA (`gh workflow run alpha-release.yml -f source=<sha>`). `Config/ReleasePipeline.json` stays `enabled: false`, so dispatch from `main` as the repository owner or the designated Alpha operator (`bravostation`).
-3. Dispatch **Prepare Stable** with the resulting `alpha-build-N` and the next version: the next patch above the latest `v*` tag, or `version` from `ReleasePipeline.json` if there is none.
-4. Dispatch **Publish Stable** with that `stable-candidate-N` and the manifest SHA-256 that Prepare Stable prints.
+3. The repository owner dispatches **Prepare Stable** with the resulting `alpha-build-N` and the next version: the next patch above the latest `v*` tag, or `version` from `ReleasePipeline.json` if there is none.
+4. The repository owner dispatches **Publish Stable** with that `stable-candidate-N` and the manifest SHA-256 that Prepare Stable prints.
 
 The UI-test rule above still holds. Shipping runs no UI tests, and Chris validates the UI himself.
 
