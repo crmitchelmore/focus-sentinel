@@ -10,18 +10,13 @@ Several reviewed PRs may share one Alpha. Start a batch branch at current main, 
 
 Apply the UI-test confirmation rule to the batch. Use its merged main SHA for the Alpha dispatch and verify that SHA in the release receipt.
 
-## Ship straight to production (owner instruction, 15 October 2026)
+## Routine merges, Alpha and public releases
 
 Focus Sentinel is primarily for the owner's use. Its download site and GitHub releases are publicly discoverable. Check the affected local flow and retain the previous working build. Changes to captured activity, remote judging, permissions or data retention require explicit owner approval.
 
-For ordinary release work, Chris's October direction is to move promptly through the existing stages. Build and publish owner-use Alpha frequently after the relevant permitted checks pass. The designated operator can start Alpha without waiting for Chris. Respect the UI-test confirmation above and the workflow identities below.
+On 2 December 2026, Chris gave standing permission to merge routine, reviewed Focus Sentinel changes to `main` after the applicable checks pass and to publish the resulting owner-use Alpha. Follow the normal PR and branch-protection rules. On the tested main SHA, the repository owner or the designated Alpha operator (`bravostation`) may dispatch `gh workflow run alpha-release.yml -f source=<sha>`. Check for an existing build first and verify the SHA in the Alpha receipt. Automatic allocation remains disabled in `Config/ReleasePipeline.json`.
 
-1. Land the tested revision through the currently authorised main path and its required checks.
-2. Dispatch **Alpha release** for that `main` SHA (`gh workflow run alpha-release.yml -f source=<sha>`). `Config/ReleasePipeline.json` stays `enabled: false`, so dispatch from `main` as the repository owner or the designated Alpha operator (`bravostation`).
-3. The repository owner dispatches **Prepare Stable** with the resulting `alpha-build-N` and the next version: the next patch above the latest `v*` tag, or `version` from `ReleasePipeline.json` if there is none.
-4. The repository owner dispatches **Publish Stable** with that `stable-candidate-N` and the manifest SHA-256 that Prepare Stable prints.
-
-The UI-test rule above still holds. Shipping runs no UI tests, and Chris validates the UI himself.
+Get Chris's separate approval before merging a change that will publish the public site. A push to `main` changing `site/**`, `wrangler.toml` or `.github/workflows/deploy-site.yml` triggers that publication. Stable promotion also requires separate approval from Chris. The repository owner runs **Prepare Stable** for the approved Alpha and version, then **Publish Stable** for the candidate and its reviewed manifest SHA-256. The fresh UI-test confirmation rule above applies throughout.
 
 This is the repository's explicit git and release policy, so it takes precedence over the conservative git profile in the Beads blocks below. A current user or orchestrator instruction not to commit, push or release still wins.
 
