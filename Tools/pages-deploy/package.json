@@ -2,7 +2,7 @@
   "name": "focus-sentinel-pages-deploy",
   "private": true,
   "dependencies": {
-    "wrangler": "4.170.0"
+    "wrangler": "4.171.1"
   },
   "overrides": {
     "miniflare": {
